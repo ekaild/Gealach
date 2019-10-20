@@ -30,7 +30,6 @@ namespace Gealach.Items.Weapons
 			item.autoReuse = true;
 			//item.crit = plx.luck * 5;
 			item.crit = 5;
-
 		}
 
 	
