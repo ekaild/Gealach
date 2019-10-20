@@ -1,0 +1,14 @@
+{
+  "ProjectFilePath": "/Users/cato/Library/Application Support/Terraria/ModLoader/Mod Sources/Gealach/Gealach.csproj",
+  "TargetFramework": "net45",
+  "TagHelpers": [],
+  "Configuration": {
+    "ConfigurationName": "UnsupportedRazor",
+    "LanguageVersion": "1.0",
+    "Extensions": [
+      {
+        "ExtensionName": "UnsupportedRazorExtension"
+      }
+    ]
+  }
+}

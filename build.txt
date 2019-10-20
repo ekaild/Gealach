@@ -1,0 +1,3 @@
+displayName = The Whisper
+author = Eriksvar
+version = 0.1
