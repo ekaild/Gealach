@@ -41,7 +41,7 @@ namespace Gealach.Items.Trinkets
           // player.GetModPlayer<GPlayer>().luck;
           {
          // player.GetModPlayer<GPlayer>().luck += 20;
-            player.GetModPlayer<GPlayer>(mod).luck += 20;
+            player.GetModPlayer<GPlayer>().luck += 20;
           }
         }
 
