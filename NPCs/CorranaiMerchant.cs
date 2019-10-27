@@ -289,4 +289,5 @@ namespace Gealach.NPCs
 			randomOffset = 2f;
 		}
 	}
-}*/
+}
+*/
