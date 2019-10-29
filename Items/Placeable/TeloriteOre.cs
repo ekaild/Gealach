@@ -1,7 +1,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
-/* 
+ 
 namespace Gealach.Items.Placeable
 {
 	public class TeloriteOre : ModItem
@@ -26,4 +26,4 @@ namespace Gealach.Items.Placeable
 			item.value = 3000;
 		}
 	}
-}*/
+}

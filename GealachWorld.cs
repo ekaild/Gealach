@@ -109,7 +109,7 @@ namespace Gealach {
 								WorldGen.PlaceWall(k, l, 63);
 								break;	
 							case 2:
-								WorldGen.PlaceWall(k, l, 63);
+								WorldGen.PlaceWall(k, l, mod.TileType("GardenWall"));
 								break;		
 						}
 					}

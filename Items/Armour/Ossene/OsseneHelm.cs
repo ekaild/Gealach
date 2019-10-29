@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 using Terraria;
 using Microsoft.Xna.Framework;
 
-namespace Gealach.Items.Armour
+namespace Gealach.Items.Armour.Ossene
 {
         [AutoloadEquip(EquipType.Head)]
 	public class OsseneHelm : ModItem
