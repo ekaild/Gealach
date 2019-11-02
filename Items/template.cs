@@ -1,4 +1,4 @@
-using Terraria.ID;
+/* using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria;
 using Microsoft.Xna.Framework;
@@ -40,4 +40,4 @@ namespace Gealach.Items.Magic
 		}
 	}
     
-}
+}*/

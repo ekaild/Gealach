@@ -12,9 +12,25 @@ namespace Gealach.Tiles
     public class GardenBrick : ModTile
     {
         public override void SetDefaults()
-        {
-            Main.tileFrameImportant[Type] = true;
-            Main.tileCut[Type] = false;
-        }
+		{
+			Main.tileSolid[Type] = true;
+			Main.tileMergeDirt[Type] = true;
+			Main.tileBlendAll[this.Type] = true;
+			Main.tileBlockLight[Type] = true;
+			//AddMapEntry(new Color(87, 85, 81));
+			drop = mod.ItemType("GardenBrick");
+			dustType = 54;
+		}
+
+		public override bool CanExplode(int i, int j)
+		{
+           
+            return true;
+		}
+		public override bool CanKillTile(int i, int j, ref bool blockDamaged)
+		{
+           
+            return true;
+		}
     }
 }

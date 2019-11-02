@@ -33,7 +33,7 @@ namespace Gealach {
 								Framing.GetTileSafely(k, l).ClearTile();
 								break;
 							case 2:
-								WorldGen.PlaceTile(k, l, mod.TileType("GardenGrass")); // Dirt
+								WorldGen.PlaceTile(k, l, mod.TileType("GardenGrassTile")); // Dirt
 								tile.active(true);
 								break;
 							case 3:
@@ -69,7 +69,7 @@ namespace Gealach {
 			{
 				if (Main.rand.Next(2) == 1)
 				{
-				WorldMethods.TileRunner(x, y + z, (double)Main.rand.Next(300), 1, mod.TileType("GardenGrass"), false, 0f, 0f, true, true); //Basic grass shape. Will be improved later. Specifically, make it only override certain tiles, and make it fill in random holes in the ground.
+				WorldMethods.TileRunner(x, y + z, (double)Main.rand.Next(300), 1, mod.TileType("GardenGrassTile"), false, 0f, 0f, true, true); //Basic grass shape. Will be improved later. Specifically, make it only override certain tiles, and make it fill in random holes in the ground.
 				}
 			}
 			
@@ -82,11 +82,11 @@ namespace Gealach {
 						{
 							if (Main.tile[A,B] != null)
 							{
-								int Wal = (int)Main.tile[A,B].wall ;
-								if (Main.tile[A,B].type == mod.TileType("GardenGrass") && ((Wal == 2 || Wal == 54 || Wal == 55 || Wal == 56 || Wal == 57 || Wal == 58 || Wal == 59) || B > WorldGen.rockLayer - 100)) // A = x, B = y.
+								int Wal = (int)Main.tile[A,B].wall ; //Was Dirt below!
+								if (Main.tile[A,B].type == mod.TileType("GardenGrassTile") && ((Wal == 2 || Wal == 54 || Wal == 55 || Wal == 56 || Wal == 57 || Wal == 58 || Wal == 59) || B > WorldGen.rockLayer - 100)) // A = x, B = y.
 								{ 
 									WorldGen.KillWall(A, B);
-									WorldGen.PlaceWall(A, B, 63);
+									WorldGen.PlaceWall(A, B, mod.WallType("GardenWall"));
 								}
 							}
 						}
@@ -185,10 +185,48 @@ namespace Gealach {
 			}
 			
 		}	
+
+
 		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref float totalWeight)
 		{
+			int GBrick = tasks.FindIndex(genpass => genpass.Name.Equals("Sunflowers"));
+			tasks.Insert(GBrick + 1, new PassLegacy("Replacement",
+				delegate (GenerationProgress progress)
+				{
+					progress.Message = "Substituting...";
+					bool success = false;
+					int spawn = WorldGen.genRand.Next(50,Main.maxTilesX/6);
+					int limit = Main.maxTilesX - spawn;
+					int attempts = 0;
+					int x = 0;
+					int y = (int)WorldGen.worldSurface;
+					while(!success)
+					{
+						attempts++;
+						if(attempts > 1000)
+						{
+							success = true;
+							continue;
+						}
+						x = WorldGen.genRand.Next(Main.maxTilesX/6, Main.maxTilesX / 3);
+					y = (int)WorldGen.worldSurfaceLow;
+					while (!Main.tile[x, y].active() && (double)y < Main.worldSurface)
+					{
+						y++;
+					}
+					if (Main.tile[x, y].type == TileID.Grass || Main.tile[x, y].type == TileID.Dirt || Main.tile[x, y].type == TileID.Mud)
+					{
+						y--;
+						if (y > 150 && CanPlaceGarden(x, y))
+						{
+							success = true;
+							continue;
+						}
+					}
+					}
+				}));
 			
-			int GuideIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Marble"));
+			int GuideIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Sunflowers"));
 			if (GuideIndex == -1)
 			{
 				// Guide pass removed by some other mod.

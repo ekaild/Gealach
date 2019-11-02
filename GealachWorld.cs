@@ -15,6 +15,8 @@ namespace Gealach {
         public static bool downedSunBoss;
         public static bool downedMonkBoss;
 
+		public static int GardenTiles = 0;
+
         public override void Initialize(){
             downedAvatarBoss = false;
             downedMonkBoss = false;
@@ -235,11 +237,11 @@ namespace Gealach {
                 
             }));*/
 
-             int genIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Micro Biomes"));
+           /*   int genIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Micro Biomes"));
             tasks.Insert(genIndex + 1, new PassLegacy("Dirt Blob", delegate (GenerationProgress progress)
             {
                 WorldGen.TileRunner(Main.spawnTileX, Main.spawnTileY - 46, 6, Main.rand.Next(1, 3), mod.TileType("GardenDirt"), true, 0f, 0f, true, true);
-            }));
+            }));*/
 
 
             int genMain = tasks.FindIndex(genpass => genpass.Name.Equals("Sunflowers"));
@@ -248,13 +250,20 @@ namespace Gealach {
 				delegate (GenerationProgress progress)
 			{
 
-				GenerateHideout();
+				//GenerateHideout();
 				
 			}));
 
 
 
         }
+
+		public override void TileCountsAvailable(int[] tileCounts)
+		{
+
+			//now you don't gotta have 6 separate things for tilecount
+			GardenTiles = tileCounts[mod.TileType("GardenGrass")];
+		}
 
 
     }

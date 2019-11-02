@@ -19,5 +19,11 @@ namespace Gealach
     public class GPlayer : ModPlayer
     {
         public int luck = 0;
+        public bool ZoneGarden;
+
+        public override void UpdateBiomes()
+        {
+            ZoneGarden = GealachWorld.GardenTiles > 100;
+        }
     }
 }

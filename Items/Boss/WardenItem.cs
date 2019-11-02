@@ -1,0 +1,41 @@
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Microsoft.Xna.Framework;
+
+namespace Gealach.Items.Boss {
+
+    public class WardenItem : ModItem
+    {
+
+        public override void SetStaticDefaults()
+        {
+            Tooltip.SetDefault("Challenge the Saint-Warden.");
+            DisplayName.SetDefault("Black Book");
+            
+        }
+         public override void SetDefaults()
+        {
+            item.width = item.height = 16;
+            item.rare = 9;
+            item.maxStack = 99;
+            item.value = 100000;
+            item.useStyle = 4;
+            item.useTime = item.useAnimation = 20;
+
+            item.noMelee = true;
+            item.consumable = true;
+            item.autoReuse = false;
+
+            item.UseSound = SoundID.Item43;
+        }
+
+        
+
+        public override bool UseItem(Player player)
+        {
+            NPC.NewNPC((int)player.Center.X, (int)player.Center.Y - 64, mod.NPCType("TelosMonk"));
+            return true;
+        }
+    }
+}
