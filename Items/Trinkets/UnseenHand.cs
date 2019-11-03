@@ -24,8 +24,10 @@ namespace Gealach.Items.Trinkets {
         public override void UpdateAccessory(Player player, bool hideVisual){
             if(hideVisual) return;
             player.magicCrit += 10;
-            if(player.statLife < player.statLifeMax / 4)
-            player.lifeSteal += 15;
+
+            if(player.statLife < player.statLifeMax2 / 2)
+            player.lifeSteal += 5f;
+          // player.moveSpeed += 20f;
            // UnseenHand.DustVisuals(player,DustID.Vortex);
         }
 

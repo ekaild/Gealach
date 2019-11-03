@@ -20,7 +20,7 @@ namespace Gealach.Items.Trinkets
 			item.value = 10000;
 			item.rare = 10;
             item.expert = true;
-            item.accessory = true;  
+            item.accessory = true;
 
 		}
 		public override void AddRecipes() 
